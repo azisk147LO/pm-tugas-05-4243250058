@@ -26,4 +26,4 @@ Di Flutter, antarmuka dibangun dari komposisi widget yang membentuk Widget Tree.
 Pada aplikasi UMKM ini, saya memilih StatelessWidget untuk `HalamanMenu` dan `KartuMenu` karena tampilannya hanya bergantung pada parameter data dari luar dan tidak berubah saat interaksi pengguna. Sebaliknya, `TombolFavorit
 
 ## 5. Pernyataan Penggunaan AI
-Saya menggunakan AI (Qwen) sebagai pendamping belajar untuk memahami arsitektur tiga pohon di Flutter (Widget, Element, Render Tree) serta cara kerja Widget Inspector. Seluruh kode saya ketik, uji, dan modifikasi sendiri di VS Code. Penjelasan di README ini saya tulis dengan gaya bahasa saya sendiri setelah memahami alur kodenya.
+Saya menggunakan AI (Qwen) sebagai pendamping belajar untuk memahami arsitektur tiga pohon di Flutter (Widget, Element, Render Tree) serta cara kerja Widget Inspector. Seluruh kode saya ketik, uji, dan modifikasi sendiri di VS Code. 
