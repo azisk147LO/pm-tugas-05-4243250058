@@ -1,17 +1,26 @@
-# pm_tugas_05_4243250058
+# Tugas Rutin 5 — Halaman Menu UMKM Kuliner Medan
 
-A new Flutter project.
+## 1. Identitas
+- **Nama**  : AZIS KURNIADI
+- **NIM**   : 4243250058
+- **Kelas** : PSIK24C
 
-## Getting Started
+## 2. Tangkapan Layar (Mode Terang & Gelap)
+**Mode Terang:**
+![Mode Terang](./docs/mode_terang.png)
 
-This project is a starting point for a Flutter application.
+**Mode Gelap:**
+![Mode Gelap](./docs/mode_gelap.png)
 
-A few resources to get you started if this is your first Flutter project:
+## 3. Diagram Widget Tree
+**Bagian Atas (Header & Kontak):**
+![Diagram Widget Tree Bagian Atas](./docs/diagram_atas.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**Bagian Bawah (Daftar Menu & Tombol Favorit):**
+![Diagram Widget Tree Bagian Bawah](./docs/diagram_bawah.png)
+*(Lihat penanda merah: TombolFavorit adalah satu-satunya StatefulWidget, sisanya Stateless)*
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 4. Penjelasan Konsep
+Di Flutter, antarmuka dibangun dari komposisi widget yang membentuk Widget Tree. Widget Tree ini bersifat immutable dan hanya berfungsi sebagai konfigurasi UI. Saat terjadi perubahan data, Flutter membandingkan Widget Tree baru dengan Element Tree yang menyimpan state serta BuildContext. Jika tipe dan key cocok, Element Tree dan Render Tree (yang bertugas menghitung layout dan menggambar piksel ke layar) akan diperbarui secara efisien tanpa merender ulang seluruh aplikasi.
+
+Pada aplikasi UMKM ini, saya memilih StatelessWidget untuk `HalamanMenu` dan `KartuMenu` karena tampilannya hanya bergantung pada parameter data dari luar dan tidak berubah saat interaksi pengguna. Sebaliknya, `TombolFavorit
