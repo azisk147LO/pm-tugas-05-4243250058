@@ -24,3 +24,6 @@
 Di Flutter, antarmuka dibangun dari komposisi widget yang membentuk Widget Tree. Widget Tree ini bersifat immutable dan hanya berfungsi sebagai konfigurasi UI. Saat terjadi perubahan data, Flutter membandingkan Widget Tree baru dengan Element Tree yang menyimpan state serta BuildContext. Jika tipe dan key cocok, Element Tree dan Render Tree (yang bertugas menghitung layout dan menggambar piksel ke layar) akan diperbarui secara efisien tanpa merender ulang seluruh aplikasi.
 
 Pada aplikasi UMKM ini, saya memilih StatelessWidget untuk `HalamanMenu` dan `KartuMenu` karena tampilannya hanya bergantung pada parameter data dari luar dan tidak berubah saat interaksi pengguna. Sebaliknya, `TombolFavorit
+
+## 5. Pernyataan Penggunaan AI
+Saya menggunakan AI (Qwen) sebagai pendamping belajar untuk memahami arsitektur tiga pohon di Flutter (Widget, Element, Render Tree) serta cara kerja Widget Inspector. Seluruh kode saya ketik, uji, dan modifikasi sendiri di VS Code. Penjelasan di README ini saya tulis dengan gaya bahasa saya sendiri setelah memahami alur kodenya.
