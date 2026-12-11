@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:pm_tugas_05_4243250058/main.dart';
+import 'package:pm_tugas_05_4243250058/widgets/tombol_favorit.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('TombolFavorit berubah ikon dan menampilkan SnackBar saat ditekan', 
+      (WidgetTester tester) async {
+    
+    // 1. Bangun widget dengan MaterialApp ancestor (wajib untuk ScaffoldMessenger/SnackBar)
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: TombolFavorit(namaMenu: 'Bika Ambon'),
+        ),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // 2. Verifikasi kondisi awal: ikon hati kosong (border)
+    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(find.byIcon(Icons.favorite), findsNothing);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // 3. Tekan tombol
+    await tester.tap(find.byType(TombolFavorit));
+    await tester.pump(); // Memicu rebuild setelah setState()
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // 4. Verifikasi kondisi setelah ditekan: ikon berubah jadi hati penuh
+    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    expect(find.byIcon(Icons.favorite_border), findsNothing);
+
+    // 5. Verifikasi SnackBar muncul
+    expect(find.text('Bika Ambon ditambahkan ke favorit'), findsOneWidget);
   });
 }
